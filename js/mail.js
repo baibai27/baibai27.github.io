@@ -1,35 +1,36 @@
-/* Sends a message through EmailJS's REST endpoint (no SDK needed). */
+/* Sends a contact message through Web3Forms (https://web3forms.com).
+   Web3Forms emails it to the inbox the access key was created with; replying
+   to that email replies to the visitor. No account connection to expire. */
 import { site } from './content.js';
 
-/* Turn EmailJS's replies into something a visitor can read. The raw reply goes to the console for debugging. */
+/* Turn the service's replies into something a visitor can read. The raw reply goes to the console for debugging. */
 function friendly(status, text) {
-  if (/invalid grant|reconnect/i.test(text)) return 'the mail service is temporarily unavailable';
-  if (status === 429 || /limit/i.test(text)) return 'too many messages right now — please try again later';
+  if (status === 429 || /limit|too many/i.test(text)) return 'too many messages right now — please try again later';
   if (status >= 500) return 'the mail service is down right now';
   return 'the message could not be delivered';
 }
 
 export async function sendMail({ name, email, message }) {
-  const { service, template, publicKey, toName, toEmail } = site.email;
   let res;
   try {
-    res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+    res = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
-        service_id: service,
-        template_id: template,
-        user_id: publicKey,
-        // Same parameter names the EmailJS template already uses.
-        template_params: { form_name: name, form_email: email, to_name: toName, to_email: toEmail, message },
+        access_key: site.mail.web3formsKey,
+        subject: `Portfolio message from ${name}`,
+        from_name: `${site.osName} portfolio`,
+        name,
+        email, // Web3Forms sets this as the reply-to address
+        message,
       }),
     });
   } catch {
     throw new Error('no internet connection');
   }
-  if (!res.ok) {
-    const text = await res.text().catch(() => '');
-    console.warn(`[mail] EmailJS ${res.status}: ${text}`);
-    throw new Error(friendly(res.status, text));
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || data.success === false) {
+    console.warn(`[mail] Web3Forms ${res.status}: ${data.message || '(no message)'}`);
+    throw new Error(friendly(res.status, data.message || ''));
   }
 }

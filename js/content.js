@@ -34,13 +34,11 @@ export const site = {
     resume: 'assets/Nicole-Bai-Resume.pdf', // leave empty to hide the résumé download
   },
 
-  // Contact form (EmailJS) — same account the previous portfolio used.
-  email: {
-    service: 'service_3dg50is',
-    template: 'template_x18xawk',
-    publicKey: 'uoePYU_-kJ40zJtIQ',
-    toName: 'Nicole',
-    toEmail: 'nicoleyangyang1128@gmail.com', // also used for the "open in your email app" fallback
+  // Contact form: sent through Web3Forms (web3forms.com) to the inbox the access key was created with.
+  // The access key is designed to be public; it only lets people send messages *to* you.
+  mail: {
+    web3formsKey: 'a2e90ae9-df8b-4ef8-b530-b8c4e2f5f496',
+    fallbackEmail: 'nicoleyangyang1128@gmail.com', // used by the "open in your email app" link if sending fails
   },
 };
 
@@ -363,4 +361,4 @@ export const projects = [
 /* Small helpers used by several apps. */
 export const projectStatus = (p) => (p.live ? 'Live demo' : p.source ? 'Source' : (p.badge || 'Private'));
 export const mailtoHref = (subject = 'Hello from your portfolio', body = '') =>
-  `mailto:${site.email.toEmail}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ''}`;
+  `mailto:${site.mail.fallbackEmail}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ''}`;

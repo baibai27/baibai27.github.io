@@ -325,6 +325,7 @@ function mountMail(body, ctx) {
       <label class="ml-row"><span>Name:</span><input name="name" autocomplete="name" required placeholder="Your name" /></label>
       <label class="ml-row"><span>Email:</span><input name="email" type="email" autocomplete="email" required placeholder="you@example.com" /></label>
       <textarea name="message" required placeholder="Hi Nicole, …" aria-label="Message"></textarea>
+      <label class="ml-hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label>
       <div class="ml-foot">
         <p class="ml-status" role="status"></p>
         <button type="submit" class="btn btn-primary">Send <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8l11.5-5.5L9 14l-1.6-4.4z" fill="currentColor"/></svg></button>
@@ -340,12 +341,14 @@ function mountMail(body, ctx) {
       : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim()) ? 'Please add a valid email address.'
       : data.message.trim().length < 2 ? 'Please write a message.' : '';
     if (bad) { status.textContent = bad; status.className = 'ml-status is-err'; return; }
+    const sentView = `<div class="ml-sent"><div class="ml-sent-ic">${appIcon('mail')}</div><h2>Message sent</h2><p>Thanks, ${esc(data.name.trim())} — I'll get back to you soon.</p></div>`;
+    if (data.website) { form.innerHTML = sentView; return; } // hidden spam trap was filled in: a bot, so don't send
     btn.disabled = true;
     status.textContent = 'Sending…';
     status.className = 'ml-status';
     try {
       await sendMail({ name: data.name.trim(), email: data.email.trim(), message: data.message.trim() });
-      form.innerHTML = `<div class="ml-sent"><div class="ml-sent-ic">${appIcon('mail')}</div><h2>Message sent</h2><p>Thanks, ${esc(data.name.trim())} — I'll get back to you soon.</p></div>`;
+      form.innerHTML = sentView;
     } catch (err) {
       btn.disabled = false;
       const name = data.name.trim();

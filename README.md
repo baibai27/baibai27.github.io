@@ -65,13 +65,14 @@ Notes:
 
 - The social preview image URL in `index.html` (`og:image`) is absolute. Update it if you move to a custom domain.
 - To use a custom domain, add it under the repo's Settings → Pages, then update `og:image` and `og:url`.
-- If the EmailJS account restricts allowed origins, add `https://baibai27.github.io` in the EmailJS dashboard.
 
-## If the contact form stops working
+## Contact form
 
-The form sends through EmailJS, which sends from a connected Gmail account. If sending fails, visitors see a short reason plus a pre-filled "open in your email app" link, and the browser console shows EmailJS's exact reply (`[mail] EmailJS …`).
+Messages from the Mail app and the terminal's `mail` command are sent through [Web3Forms](https://web3forms.com) to the inbox the access key was created with (key in `js/content.js` → `site.mail`). The key is meant to be public. There's no email account connected, so nothing expires.
 
-The most common reply is `412 Gmail_API: Invalid grant. Please reconnect your Gmail account`. Fix it at dashboard.emailjs.com → **Email Services** → your Gmail service → reconnect the account (sign in with Google again and allow sending).
+- If sending fails, visitors see a short reason plus a pre-filled "open in your email app" link, and the browser console shows the service's exact reply (`[mail] Web3Forms …`).
+- The free plan covers about 250 messages a month; the Web3Forms dashboard shows recent submissions.
+- A hidden "spam trap" field in the Mail form catches simple bots.
 
 ## Files
 
@@ -84,7 +85,7 @@ js/apps.js          GUI apps: Projects, Browser, About, Experience, Skills, Mail
 js/desktop.js       window manager, menu bar, dock, boot + lock
 js/mobile.js        home screen, app sheets, boot + lock
 js/icons.js         original SVG icon set
-js/mail.js          EmailJS sender
+js/mail.js          contact-form sender (Web3Forms)
 css/                base, terminal, apps, desktop, mobile
 assets/             favicon, social image, project screenshots
 ```
