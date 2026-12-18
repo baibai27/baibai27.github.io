@@ -11,20 +11,18 @@ function friendly(status, text) {
 }
 
 export async function sendMail({ name, email, message }) {
+  // Sent as plain form data (like Web3Forms' own snippet): a JSON body would make the browser send a
+  // CORS preflight request first, which Web3Forms' firewall rejects.
+  const body = new FormData();
+  body.append('access_key', site.mail.web3formsKey);
+  body.append('subject', `Portfolio message from ${name}`);
+  body.append('from_name', `${site.osName} portfolio`);
+  body.append('name', name);
+  body.append('email', email); // Web3Forms sets this as the reply-to address
+  body.append('message', message);
   let res;
   try {
-    res = await fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
-        access_key: site.mail.web3formsKey,
-        subject: `Portfolio message from ${name}`,
-        from_name: `${site.osName} portfolio`,
-        name,
-        email, // Web3Forms sets this as the reply-to address
-        message,
-      }),
-    });
+    res = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { Accept: 'application/json' }, body });
   } catch {
     throw new Error('no internet connection');
   }
