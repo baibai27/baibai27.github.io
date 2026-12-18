@@ -44,17 +44,28 @@ Everything personal is in **`js/content.js`**: name, bio, links, skills, experie
 
 `help`, `about`, `projects [name]`, `experience`, `education`, `skills`, `courses`, `certs`, `contact`, `mail`, `github`, `linkedin`, `ls`, `cd`, `cat`, `tree`, `pwd`, `open <app|project|file|url>`, `neofetch`, `theme [lavender|matrix|amber|paper]`, `history`, `date`, `echo`, `whoami`, `clear`, `exit`, plus a few easter eggs (`sudo hire nicole`, `rm -rf /`, `vim`, `coffee`).
 
-## Deploy to Vercel
+## Deploy (GitHub Pages)
 
-The site is static, so Vercel only needs to serve the folder.
+Live at **https://baibai27.github.io**, served by GitHub Pages from this repo (`baibai27/baibai27.github.io`).
 
-- **Same Vercel project as before** (keeps `3d-portfolio-amber.vercel.app`): replace the repo's contents with this folder, then in Vercel → Project → Settings → Build & Deployment set **Framework Preset: Other**, leave **Build Command** empty, and set **Output Directory** to `.`. The old project was a Vite build, so these settings must change.
-- **New project**: run `npx vercel` in this folder.
+Every push to `main` deploys automatically through `.github/workflows/pages.yml`: it checks the JavaScript for syntax errors, then publishes the folder. A deploy takes about a minute; watch it in the repo's **Actions** tab. To re-deploy without changes, open Actions → "Deploy to GitHub Pages" → **Run workflow**.
 
-After deploying:
+To update the site:
 
-1. If the domain changes, update the `og:image` URL in `index.html` (it must be absolute for LinkedIn previews).
-2. If the EmailJS account restricts allowed origins, add the site's domain in the EmailJS dashboard.
+```bash
+# edit files (usually js/content.js), preview locally, then:
+git add -A
+git commit -m "Describe the change"
+git push
+```
+
+Small text edits can also be made on github.com: open `js/content.js`, click the pencil icon, and commit. That deploys too.
+
+Notes:
+
+- The social preview image URL in `index.html` (`og:image`) is absolute. Update it if you move to a custom domain.
+- To use a custom domain, add it under the repo's Settings → Pages, then update `og:image` and `og:url`.
+- If the EmailJS account restricts allowed origins, add `https://baibai27.github.io` in the EmailJS dashboard.
 
 ## If the contact form stops working
 
