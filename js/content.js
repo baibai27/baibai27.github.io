@@ -194,7 +194,8 @@ export const education = [
    live:   URL of a working demo, or '' if there is none
    source: GitHub repository, or '' if the code isn't public
    badge:  label shown when there's neither (e.g. 'Research')
-   cats:   used by the Projects app filters (AI, ML, Full-stack, Front-end) */
+   cats:   used by the Projects app filters (AI, ML, Full-stack, Front-end);
+           any other label only shows on the project page */
 export const projects = [
   {
     slug: 'agent-framework-issues',
@@ -221,6 +222,17 @@ export const projects = [
     source: '',
     badge: 'ML project',
     note: 'The code isn\'t public. Happy to walk you through the approach and results.',
+  },
+  {
+    slug: 'capybunny',
+    name: 'CapyBunny Cursor',
+    blurb: 'A capybara and a bunny that follow your cursor',
+    description: 'A native macOS companion for your cursor. Click for a kiss, right-click for some grooming, or shake the mouse until they get dizzy; leave it alone and they nap, then slip into a hot spring. It\'s a transparent, click-through AppKit overlay, so it stays out of the way, needs no special permissions and never goes online. The live demo recreates all ten interactions in the browser with Canvas and Web Audio. The character art is AI-generated; the hop animation and most sound effects are made with Python.',
+    stack: ['Swift', 'AppKit', 'Canvas', 'Web Audio', 'Python'],
+    cats: ['Desktop', 'Front-end'],
+    image: 'assets/projects/capybunny.jpg',
+    live: 'https://baibai27.github.io/capybunny/', // served from this repo: capybunny/index.html
+    source: '',
   },
   {
     slug: '3d-model',

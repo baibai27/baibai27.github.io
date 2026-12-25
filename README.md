@@ -88,4 +88,5 @@ js/icons.js         original SVG icon set
 js/mail.js          contact-form sender (Web3Forms)
 css/                base, terminal, apps, desktop, mobile
 assets/             favicon, social image, project screenshots
+capybunny/          live demo of CapyBunny Cursor (one self-contained page)
 ```

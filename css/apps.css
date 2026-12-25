@@ -69,6 +69,7 @@
   padding: 16px;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-auto-rows: max-content; /* keep cards at full height; the grid scrolls instead */
   gap: 16px;
   align-content: start;
 }
