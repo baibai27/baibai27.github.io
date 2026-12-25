@@ -227,8 +227,8 @@ export const projects = [
     slug: 'capybunny',
     name: 'CapyBunny Cursor',
     blurb: 'A capybara and a bunny that follow your cursor',
-    description: 'A native macOS companion for your cursor. Click for a kiss, right-click for some grooming, or shake the mouse until they get dizzy; leave it alone and they nap, then slip into a hot spring. It\'s a transparent, click-through AppKit overlay, so it stays out of the way, needs no special permissions and never goes online. The live demo recreates all ten interactions in the browser with Canvas and Web Audio. The character art is AI-generated; the hop animation and most sound effects are made with Python.',
-    stack: ['Swift', 'AppKit', 'Canvas', 'Web Audio', 'Python'],
+    description: 'A native cursor companion for macOS and Windows 11. Click for a kiss, right-click for some grooming, or shake the mouse until they get dizzy; leave it alone and they nap, then slip into a hot spring. It\'s a transparent, click-through overlay, built with Swift and AppKit on the Mac and C# and Win32 on Windows, so it stays out of the way, needs no special permissions and never goes online. The live demo recreates all ten interactions in the browser with Canvas and Web Audio. The character art is AI-generated; the hop animation and most sound effects are made with Python.',
+    stack: ['Swift', 'C#', 'AppKit', 'Win32', 'Canvas', 'Web Audio', 'Python'],
     cats: ['Desktop', 'Front-end'],
     image: 'assets/projects/capybunny.jpg',
     live: 'https://baibai27.github.io/capybunny/', // served from this repo: capybunny/index.html
